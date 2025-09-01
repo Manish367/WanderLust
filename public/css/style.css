@@ -1,0 +1,181 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-optical-sizing: auto !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container {
+  flex: 1;
+}
+
+/* NAVBAR */
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+.fa-compass {
+  font-size: 2rem;
+  color: #fe424d;
+}
+.nav-link {
+  color: #222222 !important;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+.f-info-links a:hover {
+  text-decoration: underline;
+  animation-duration: 5ms;
+}
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.f-info-socials i {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+  margin-top: 1rem;
+}
+.f-info {
+  text-align: center;
+  display: flex;
+  background-color: #ebebeb;
+  height: 10rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: space-evenly;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Form button spacing */
+/* New Page and Edit page Button  */
+.btn {
+  margin-bottom: 1rem;
+}
+.add-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* Cards */
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+.form-group:last-child .btn {
+  margin-bottom: 0;
+}
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+.card-body {
+  padding: 0 !important;
+}
+.card-text p {
+  font-weight: 400 !important;
+  text-decoration: none !important;
+}
+.card-img-overlay {
+  opacity: 0 !important;
+  font-color: black !important;
+}
+.card-img-overlay:hover {
+  opacity: 0.2 !important;
+  background-color: white !important;
+}
+
+/* Show page */
+.show-img {
+  height: 30vh;
+}
+.btns {
+  display: flex;
+}
+.edit-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+.delete-btn {
+  background-color: blue !important;
+  border: none !important;
+}
+.show-card {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Edit Page Image Preview */
+.edit-preview-img {
+  max-width: 300px;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Map */
+#map {
+ height: 400px;
+ width: 100vh;
+}
+
+/* Index.ejs Page */
+/* Hide filters on xs screens */
+@media (max-width: 575.98px) {
+  #filters .row {
+    display: none !important;
+  }
+}
+
+/* On md screens, show both rows */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #filters .row {
+    display: flex !important;
+    flex-wrap: nowrap;
+  }
+  #filters .col-auto {
+    display: block !important;
+  }
+}
+
+/* On lg and above, show all filters in a single row if you want */
+@media (min-width: 992px) {
+  #filters .row {
+    display: flex !important;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Navbar */
+/* Solid background for collapsed navbar menu */
+@media (max-width: 767.98px) {
+  .navbar-collapse {
+    background: #fff !important;   /* Change #fff to your preferred color */
+    z-index: 1000;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .navbar-nav .nav-link {
+    color: #333 !important;        /* Ensures links are visible on white */
+  }
+}
+
