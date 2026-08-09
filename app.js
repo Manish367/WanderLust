@@ -152,6 +152,10 @@ app.use((req, res, next) => {
 // });
 
 
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
+
 //--> routes will come after the declaration of flash because it uses routes to display messages or alerts
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
@@ -175,3 +179,12 @@ app.use((err, req, res, next) => {
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });
+
+//--> self-ping every 5 minutes so Render's free tier doesn't spin the instance down from inactivity
+if (process.env.RENDER_EXTERNAL_URL) {
+    setInterval(() => {
+        fetch(`${process.env.RENDER_EXTERNAL_URL}/health`)
+            .then(() => console.log("Self-ping OK"))
+            .catch((err) => console.error("Self-ping failed:", err.message));
+    }, 5 * 60 * 1000);
+}
